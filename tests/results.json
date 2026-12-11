@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-12T02:38:07.692Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "name": "SHA-256 matches Node crypto (WebCrypto path and JS fallback)",
+      "ok": true
+    },
+    {
+      "name": "ZIP archive passes `unzip -t` and keeps Unicode names/content",
+      "ok": false,
+      "error": "assertion failed"
+    },
+    {
+      "name": "PDF output is parseable by pdf-lib (multi-page, special characters)",
+      "ok": false,
+      "error": "Cannot find module '/opt/npm-tools/node_modules/pdf-lib'\nRequire stack:\n- C:\\Users\\DELLO\\TraceLess\\tests\\run.js"
+    },
+    {
+      "name": "Format detection uses signatures, flags mismatches, rejects non-images",
+      "ok": true
+    },
+    {
+      "name": "Header info (dimensions, GIF frames) without decoding",
+      "ok": true
+    },
+    {
+      "name": "Resource limits reject empty/huge and warn on missing memory signals",
+      "ok": true
+    },
+    {
+      "name": "JPEG reader: EXIF, GPS, serials, XMP, COM, orientation, risk levels",
+      "ok": true
+    },
+    {
+      "name": "Comprehensive clean (JPEG): removed+verified, pixels identical, orientation kept, original untouched",
+      "ok": true
+    },
+    {
+      "name": "Selective clean: GPS only keeps Make/Model and drops GPS; thumbnail/MakerNote side effect disclosed via expand()",
+      "ok": true
+    },
+    {
+      "name": "Zero matching fields is reported as 'nothing' (never as success) and bytes are identical",
+      "ok": true
+    },
+    {
+      "name": "Selecting nothing changes nothing",
+      "ok": true
+    },
+    {
+      "name": "C2PA removal requires explicit confirmation; detection is presence-only",
+      "ok": true
+    },
+    {
+      "name": "Provenance: honest categories and evidence",
+      "ok": true
+    },
+    {
+      "name": "PNG: reader (tEXt/iTXt/eXIf) and comprehensive clean verified, IDAT untouched",
+      "ok": true
+    },
+    {
+      "name": "WebP: EXIF/XMP read and removed, RIFF size + VP8X flags consistent",
+      "ok": true
+    },
+    {
+      "name": "GIF: animation preserved (frames, delays, loop) while comment removed",
+      "ok": true
+    },
+    {
+      "name": "Editor (JPEG): set/add/delete verified; invalid values rejected",
+      "ok": true
+    },
+    {
+      "name": "Editor (PNG): tEXt add/edit/delete verified",
+      "ok": true
+    },
+    {
+      "name": "Corrupt, truncated and mislabeled files fail gracefully (no throw from reader)",
+      "ok": true
+    },
+    {
+      "name": "Unsupported formats are identified (TIFF read-only, no cleaning for TIFF/AVIF/HEIC/RAW/BMP)",
+      "ok": true
+    },
+    {
+      "name": "Safe rendering helper escapes hostile metadata and names",
+      "ok": true
+    }
+  ]
+}

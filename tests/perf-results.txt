@@ -1,0 +1,6 @@
+file 34.5 MB {"w":8000,"h":6000,"frames":1,"animated":false}
+read metadata                1 ms
+clean                        15 ms
+verify (re-read + hashes)    126 ms
+sha-256                      44 ms
+verdict verified pixel-identical true
