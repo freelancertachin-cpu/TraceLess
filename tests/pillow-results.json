@@ -1,0 +1,46 @@
+[
+  {
+    "name": "JPEG clean: decodes, pixels identical to original",
+    "ok": true
+  },
+  {
+    "name": "JPEG clean: no EXIF left except Orientation",
+    "ok": true
+  },
+  {
+    "name": "JPEG gps-only: GPS gone, Make kept",
+    "ok": true
+  },
+  {
+    "name": "PNG clean: pixels identical (RGBA)",
+    "ok": true
+  },
+  {
+    "name": "PNG clean: no text chunks, orientation kept",
+    "ok": true
+  },
+  {
+    "name": "WebP clean: lossless pixels identical",
+    "ok": true
+  },
+  {
+    "name": "WebP clean: no exif/xmp",
+    "ok": true
+  },
+  {
+    "name": "GIF clean: all frames and durations identical",
+    "ok": true
+  },
+  {
+    "name": "GIF clean: loop preserved, comment removed",
+    "ok": true
+  },
+  {
+    "name": "Edited JPEG decodes and tags set",
+    "ok": true
+  },
+  {
+    "name": "Edited PNG decodes with Title text",
+    "ok": true
+  }
+]

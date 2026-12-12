@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-11 05:13:53",
+  "browser": "Chromium (Playwright headless shell)",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.107 Safari/537.36",
+  "encoders": {
+    "jpeg": true,
+    "png": true,
+    "webp": true,
+    "avif": false
+  },
+  "ImageDecoder": "function",
+  "results": [
+    {
+      "name": "page loads, title/brand is TraceLess",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue shows ready item with High risk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "overview lists SHA-256, risk and provenance panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "metadata tab shows GPS + serial values",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "metadata search filters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JPEG clean verdict verified",
+      "ok": true,
+      "detail": "\u2713\nMetadata removed and verified\n\n20 field(s) removed and verified, 2 preserved, 0 failed, 0 unsupported. The output was re-read to confirm.\n\nImage data: unchanged \u2014 Image-bearing bytes compared (quant"
+    },
+    {
+      "name": "downloaded JPEG decodes and pixels equal original (PIL)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "downloaded JPEG has no GPS/serial EXIF (PIL)",
+      "ok": true,
+      "detail": "{274: 6}"
+    },
+    {
+      "name": "original sample untouched on disk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edit verified",
+      "ok": true,
+      "detail": "\u2713\nEdits applied and verified\n\n1 edit(s).\n\nMake\tset\t\u2713 Verified\n\nOutput SHA-256: 3824d5cb6c5132783f21df5c81dbff4dab21d805582bab0743916e4aacfb9f58\n\nDownload gps_camera-edited.jpg"
+    },
+    {
+      "name": "edited Make read back by PIL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "convert JPEG\u2192WebP verified",
+      "ok": true,
+      "detail": "\u2713\nConverted and verified (decoded, dimensions and format signature checked)\n\nJPEG \u2192 WEBP, 48\u00d764, 1.21 KB\n\nLossy conversion: pixel data differs from the original. All metadata (including ICC profile an"
+    },
+    {
+      "name": "WebP output opens (PIL), size (48x64: EXIF orientation 6 is applied to pixels, as documented)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compare tab shows stats and pixel result",
+      "ok": true,
+      "detail": "3012 of 3072 pixels differ (largest channel difference 21 of 255). Method: both images were decoded by this browser and drawn to canvas (colour management and orientation are applied by the browser)."
+    },
+    {
+      "name": "technical report preview hides metadata values by default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PDF report downloaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON report: operations recorded, values hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GIF preserve: verified, frames 4 \u2192 4, timing identical",
+      "ok": true,
+      "detail": "\u2713\nMetadata removed and verified\n\n1 field(s) removed and verified, 0 preserved, 0 failed, 0 unsupported. The output was re-read to confirm.\n\nImage data: unchanged \u2014 Image-bearing bytes compared (all frames, timing and palette blocks); not a decoded-pixel comparison.\n\nAnimation check: frames 4 \u2192 4, ti"
+    },
+    {
+      "name": "downloaded GIF still animated with original delays (PIL)",
+      "ok": true,
+      "detail": "[50, 120, 80, 200]"
+    },
+    {
+      "name": "GIF static mode creates verified PNG",
+      "ok": true,
+      "detail": "\u2713\nStatic image created and verified\n\nStatic image from frame 3 of 4. GIF \u2192 PNG, 40\u00d730, 637 B\n\nPNG output is lossless with respect to the decoded pixels; metadata and ICC profile are not carried over.\n"
+    },
+    {
+      "name": "static output is single-frame PNG",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue flags empty / non-image / truncated files with clear errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mislabeled file (.jpg that is a PNG) is detected by signature with a warning",
+      "ok": true,
+      "detail": "The file extension \".jpg\" does not match the detected format (PNG). The detected signature is used.\nThe browser reported MIME type image/jpeg, which differs from the detected image/png.\nFile\nDetected "
+    },
+    {
+      "name": "batch summary is honest (counts, no blanket success)",
+      "ok": true,
+      "detail": "Batch finished: 5 cleaned and verified, 1 had nothing to remove, 1 skipped (unsupported), 1 failed."
+    },
+    {
+      "name": "ZIP export valid with images + reports",
+      "ok": true,
+      "detail": "['images/gps_camera-privacy-copy.jpg', 'images/gps_camera-edited.jpg', 'images/gps_camera-converted.webp', 'images/gps_camera-privacy-copy-2.jpg', 'reports/gps_camera-report.json', 'images/anim-privacy-copy.gif', 'images/anim-static.png', 'images/anim-privacy-copy-2.gif', 'reports/anim-report.json', 'images/\u00fcn\u00efc\u00f6d\u00e9 \u5199\u771f-privacy-copy.jpg', 'reports/\u00fcn\u00efc\u00f6d\u00e9 \u5199\u771f-report.json', 'images/text_alpha-privacy-copy.png', 'reports/text_alpha-report.json', 'images/meta-privacy-copy.webp', 'reports/meta-report.json', 'reports/actually_png-report.json']"
+    },
+    {
+      "name": "history has several entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history persists across reload (IndexedDB)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history clear works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark theme applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 390px",
+      "ok": true,
+      "detail": "390"
+    },
+    {
+      "name": "no external network requests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no console errors/warnings (incl. CSP violations)",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

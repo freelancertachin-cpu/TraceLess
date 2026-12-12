@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; media-src 'none'; font-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ececec">
+  <meta name="description" content="TraceLess inspects and cleans image metadata entirely in your browser. Nothing is uploaded.">
+  <title>TraceLess — Remove Digital Traces</title>
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+  <link rel="stylesheet" href="src/app/styles.css">
+  <script src="src/app/theme.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo" alt="TraceLess logo" src="assets/images/logo.png" width="46" height="43">
+        <span class="word">Trace<em>Less</em></span>
+      </div>
+      <div class="top-actions">
+        <div class="local-tag">Runs locally · no upload</div>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Change colour theme">Theme: System</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Remove digital traces. <span>Keep your content.</span></h1>
+      <p class="intro">Inspect and clean GPS, device serials, author data and more from your images, right in your browser. Every result is verified by re-reading the output.</p>
+    </section>
+
+    <main>
+      <section class="card" aria-labelledby="intakeTitle">
+        <h2 id="intakeTitle" class="sr-only">Add images</h2>
+        <input id="fileInput" type="file" multiple accept="image/*,.heic,.heif,.avif,.tif,.tiff,.bmp,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw" hidden>
+        <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Choose images, or drop them here">
+          <svg class="drop-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 21V5m0 0-6 6m6-6 6 6M5 20v7h22v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop images here</span>
+          <button id="chooseButton" class="button button-primary" type="button">Choose images</button>
+          <span class="formats">JPEG · PNG · WebP · GIF cleaning &amp; editing · BMP · TIFF · AVIF · HEIC · RAW recognized — see the capability table below</span>
+        </div>
+        <div class="progress">
+          <div class="progress-top"><span id="progressText">Ready</span><span id="progressValue" class="progress-value">0%</span></div>
+          <div id="progressTrack" class="track" role="progressbar" aria-label="Processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill" class="fill"></div></div>
+        </div>
+        <div id="globalError" class="error" role="alert" hidden></div>
+        <div id="queueTools" hidden>
+          <div class="row between mt">
+            <h2>Queue <span id="queueCount" class="muted"></span></h2>
+            <div class="row">
+              <button id="cleanAllBtn" class="button button-quiet" type="button">Clean all (comprehensive)</button>
+              <button id="zipBtn" class="button button-quiet" type="button">Download all (ZIP)</button>
+              <button id="cancelAllBtn" class="button button-quiet" type="button" hidden>Cancel all</button>
+              <button id="clearBtn" class="button button-quiet" type="button">Clear queue</button>
+            </div>
+          </div>
+          <div id="batchSummary" aria-live="polite"></div>
+        </div>
+        <ul id="queue" class="queue" aria-label="Image queue"></ul>
+        <div id="live" class="sr-only" aria-live="polite"></div>
+      </section>
+
+      <section id="work" class="card" hidden aria-label="Selected image workspace">
+        <div id="workHead"></div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Tools"></div>
+        <div id="panel" class="panel" role="tabpanel" tabindex="0"></div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Format capability table</summary>
+          <p class="muted">Each capability is stated separately. “Browser-dependent” means it works only if your browser provides the decoder or encoder; TraceLess probes this at runtime where it can. Nothing is marked “Full” unless it is implemented and covered by tests.</p>
+          <div id="capTable" class="table-wrap"></div>
+          <p id="encoderLine" class="muted mt"></p>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="histTitle">
+        <div class="row between"><h2 id="histTitle">Local history</h2><button id="histClear" class="button button-quiet" type="button">Clear all history</button></div>
+        <p class="muted">Stored only in this browser profile (IndexedDB). It never syncs to other devices and can be cleared by you or your browser. It holds no images and no metadata values.</p>
+        <div class="row mt">
+          <input id="histSearch" type="search" placeholder="Search history" aria-label="Search history">
+          <select id="histFilter" aria-label="Filter history by operation"><option value="">All operations</option><option>scan</option><option>clean</option><option>edit</option><option>convert</option></select>
+          <label class="row"><input id="histMask" type="checkbox"> Mask filenames</label>
+          <label class="row"><input id="histHash" type="checkbox"> Store SHA-256 hashes</label>
+        </div>
+        <p id="histUsage" class="muted"></p>
+        <ul id="histList" class="hist"></ul>
+      </section>
+    </main>
+    <p class="foot">Privacy: files are processed in your browser and never uploaded. This page loads no third-party scripts, fonts or analytics, and its content-security policy blocks network requests from the page.</p>
+  </div>
+
+  <script src="src/utils/util.js"></script>
+  <script src="src/utils/zip.js"></script>
+  <script src="src/reports/pdf.js"></script>
+  <script src="src/formats/registry.js"></script>
+  <script src="src/metadata/tiff.js"></script>
+  <script src="src/formats/containers.js"></script>
+  <script src="src/privacy/analyzer.js"></script>
+  <script src="src/metadata/reader.js"></script>
+  <script src="src/privacy/provenance.js"></script>
+  <script src="src/processing/clean.js"></script>
+  <script src="src/processing/verify.js"></script>
+  <script src="src/processing/convert.js"></script>
+  <script src="src/reports/report.js"></script>
+  <script src="src/history/history.js"></script>
+  <script src="src/app/app.js"></script>
+  <script src="src/app/panels.js"></script>
+</body>
+</html>

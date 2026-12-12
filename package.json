@@ -1,0 +1,18 @@
+{
+  "name": "traceless",
+  "version": "2.0.0",
+  "description": "TraceLess — browser-only image privacy and metadata cleaning. No runtime dependencies.",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/freelancertachin-cpu/TraceLess.git" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/run.js",
+    "test:samples": "python3 tests/make_samples.py",
+    "test:pillow": "python3 tests/validate_outputs.py",
+    "test:e2e": "python3 tests/e2e.py",
+    "check": "node scripts/check.js",
+    "package": "node scripts/package.js"
+  }
+}
